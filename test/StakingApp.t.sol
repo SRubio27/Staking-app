@@ -264,7 +264,13 @@ contract StakingAppTest is Test {
         assert(elapsePeriodAfter == block.timestamp);
 
         vm.warp(block.timestamp + stakingPeriod);
+        uint256 etherAmountBefore = address(randomUser).balance;
         stakingApp.claimRewards();
+        uint256 etherAmountAfter = address(randomUser).balance;
+        uint256 elapsePeriod = stakingApp.elapsePeriod(randomUser);
+        
+        assert(etherAmountAfter - etherAmountBefore == rewardPerPeriod);
+        assert(elapsePeriod == block.timestamp);
 
         vm.stopPrank();
     }

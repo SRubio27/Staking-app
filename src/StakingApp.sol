@@ -93,13 +93,4 @@ contract StakingApp is Ownable {
         emit ChangeStakingPeriod(newStakingPeriod_);
     }
 
-
-
-
-    // Internal functions
-
-
-
-
-
 }
